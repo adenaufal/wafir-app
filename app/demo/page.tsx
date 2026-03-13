@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useRef, useEffect } from 'react';
+import Link from 'next/link';
 import { Message } from '@/types';
 import { MessageBubble } from '@/components/chat/MessageBubble';
 import { QuickReply } from '@/components/chat/QuickReply';
@@ -211,9 +212,16 @@ export default function DemoPage() {
   return (
     <div className="min-h-screen bg-[#E5DDD5] flex items-center justify-center p-4">
       {/* WhatsApp-style container */}
-      <div className="w-full max-w-lg bg-white rounded-2xl shadow-2xl overflow-hidden flex flex-col" style={{ height: '85vh' }}>
+      <div className="w-full max-w-lg bg-white rounded-2xl shadow-2xl overflow-hidden flex flex-col" style={{ height: '85dvh' }}>
         {/* Header */}
         <div className="bg-[#006B3F] px-4 py-3 flex items-center gap-3 flex-shrink-0">
+          <Link
+            href="/"
+            className="text-white/70 hover:text-white transition-colors focus-visible:ring-2 focus-visible:ring-white rounded [touch-action:manipulation]"
+            aria-label="Kembali ke beranda"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+          </Link>
           <div className="w-10 h-10 rounded-full bg-[#D4AF37] flex items-center justify-center text-white font-bold text-lg flex-shrink-0">
             W
           </div>
@@ -222,7 +230,7 @@ export default function DemoPage() {
             <div className="text-green-200 text-xs">Penasihat syariah • Online</div>
           </div>
           <div className="ml-auto flex items-center gap-1">
-            <div className="w-2 h-2 rounded-full bg-green-300 animate-pulse"></div>
+            <div className="w-2 h-2 rounded-full bg-green-300 motion-safe:animate-pulse"></div>
           </div>
         </div>
 
@@ -230,6 +238,9 @@ export default function DemoPage() {
         <div
           className="flex-1 overflow-y-auto px-3 py-4"
           style={{ background: '#E5DDD5' }}
+          aria-live="polite"
+          aria-label="Riwayat percakapan"
+          role="log"
         >
           {uiMessages.map((ui, idx) => (
             <div key={ui.message.id + idx}>
@@ -257,9 +268,10 @@ export default function DemoPage() {
           {isLoading && (
             <div className="flex justify-start mb-2">
               <div className="bg-white rounded-2xl px-4 py-3 shadow-sm flex gap-1 items-center">
-                <div className="w-2 h-2 rounded-full bg-gray-400 animate-bounce" style={{ animationDelay: '0ms' }} />
-                <div className="w-2 h-2 rounded-full bg-gray-400 animate-bounce" style={{ animationDelay: '150ms' }} />
-                <div className="w-2 h-2 rounded-full bg-gray-400 animate-bounce" style={{ animationDelay: '300ms' }} />
+                <span className="sr-only">Wafir sedang mengetik…</span>
+                <div className="w-2 h-2 rounded-full bg-gray-400 motion-safe:animate-bounce" style={{ animationDelay: '0ms' }} aria-hidden="true" />
+                <div className="w-2 h-2 rounded-full bg-gray-400 motion-safe:animate-bounce" style={{ animationDelay: '150ms' }} aria-hidden="true" />
+                <div className="w-2 h-2 rounded-full bg-gray-400 motion-safe:animate-bounce" style={{ animationDelay: '300ms' }} aria-hidden="true" />
               </div>
             </div>
           )}
