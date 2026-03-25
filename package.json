@@ -5,6 +5,8 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "build:pages": "next build && wrangler pages deploy out --project-name=wafir-app",
+    "deploy": "wrangler pages deploy out --project-name=wafir-app",
     "start": "next start",
     "lint": "next lint"
   },
