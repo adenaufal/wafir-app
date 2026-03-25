@@ -7,7 +7,7 @@
 **65,5 juta UMKM Muslim Indonesia kini punya penasihat keuangan syariah sendiri.**
 Tanpa download. Tanpa biaya. Cukup chat.
 
-[**→ Coba Demo Langsung**](https://wafir.vercel.app/demo)
+[**→ Coba Demo Langsung**](https://wafir-app.pages.dev)
 
 </div>
 
