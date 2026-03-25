@@ -15,13 +15,17 @@
 
 ### 2. Build Settings
 
+**PENTING:** Untuk API routes yang berfungsi, jangan pakai static export!
+
 | Setting | Value |
 |---------|-------|
 | **Production branch** | `main` |
 | **Framework preset** | `Next.js` |
 | **Build command** | `npm run build` |
-| **Build output directory** | `out` |
+| **Build output directory** | `.next` (bukan `out`!) |
 | **Root directory** | *(kosongkan)* |
+
+> Cloudflare Pages akan otomatis deploy API routes (`/api/*`) sebagai **Pages Functions**.
 
 ---
 
@@ -88,14 +92,23 @@ Setelah connect GitHub:
 
 ## Troubleshooting
 
+### Troubleshooting
+
 ### Build Failed
 - Cek **Build logs** di Deployment tab
-- Pastikan `next.config.mjs` ada `output: 'export'`
 - Pastikan semua dependencies terinstall
+- Untuk API routes: build directory harus `.next`, bukan `out`
 
-### API Error
+### 405 Method Not Allowed (API Error)
+- Pastikan build output directory = `.next` (bukan `out`)
+- API routes di Cloudflare Pages butuh **Pages Functions**, bukan static export
+- Hapus deployment lama dan re-deploy dengan settings yang benar
+- Pastikan `OPENAI_API_KEY` sudah diset di Environment Variables
+
+### API Error / 500
 - Verify environment variables di Settings
 - Restart deployment setelah tambah env vars
+- Cek logs di **Functions** → **Logs**
 
 ### 404 on Refresh
 - Cloudflare Pages sudah handle SPA routing

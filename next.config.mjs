@@ -1,6 +1,6 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  output: 'export',
+  // Required for Cloudflare Pages
   images: {
     unoptimized: true,
   },

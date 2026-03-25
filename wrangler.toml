@@ -1,6 +1,9 @@
 name = "wafir-app"
 compatibility_date = "2024-01-01"
-pages_build_output_dir = "out"
+
+# Next.js with Cloudflare Pages Functions
+# API routes akan otomatis ter-deploy sebagai Functions
+pages_build_output_dir = ".next"
 
 [vars]
 NODE_ENV = "production"
