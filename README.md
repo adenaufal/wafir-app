@@ -58,7 +58,7 @@ Jawaban didasarkan pada regulasi **OJK**, **Bank Indonesia**, dan fatwa **DSN-MU
 
 ### 🧮 Kalkulator ZISWAF
 
-Hitung kewajiban zakat usahamu secara otomatis — akurat berdasarkan nisab emas terkini dan panduan BAZNAS.
+Hitung kewajiban zakat usahamu secara otomatis — berdasarkan nisab 85 gram emas dan panduan BAZNAS. Harga emas masih ditulis tetap di `lib/ziswaf.ts` (Rp1.650.000/gram) dan perlu diperbarui manual tiap bulan.
 
 **Yang bisa dihitung:**
 - **Zakat Mal** — berdasarkan total aset dikurangi hutang
@@ -138,6 +138,31 @@ Riset menunjukkan bahwa UMKM Indonesia lebih nyaman berkomunikasi lewat chat dib
 - **Langsung ke inti** — tidak perlu baca halaman panjang
 - **Kontekstual** — pertanyaan lanjutan bisa ditanyakan langsung
 - **Familiar** — semua orang sudah tahu cara chat
+
+---
+
+## Menjalankan Secara Lokal
+
+Dibangun dengan Next.js 14 (App Router), React 18, Tailwind CSS, dan komponen shadcn/ui. Chat memanggil API Chat Completions yang kompatibel dengan OpenAI dari server (`app/api/chat/route.ts`). Kalkulator ZISWAF dan Readiness Scorer dihitung tanpa AI (`lib/ziswaf.ts`, `lib/readiness.ts`).
+
+```bash
+pnpm install
+pnpm dev     # http://localhost:3000, demo di /demo
+pnpm build
+pnpm lint
+```
+
+Buat `.env.local` di root project:
+
+| Variabel | Fungsi |
+|-------|--------|
+| `OPENAI_API_KEY` | Wajib. Kunci API untuk fitur chat. |
+| `OPENAI_BASE_URL` | Opsional. Endpoint lain yang kompatibel dengan OpenAI. Default `https://api.openai.com`. |
+| `OPENAI_MODEL` | Opsional. Default `gpt-4o-mini`. |
+
+Deploy ke Vercel: `vercel.json` memakai `pnpm install` dan `pnpm build`.
+
+Folder `src/` berisi versi lama (chat lewat Anthropic) dan tidak dipakai. Next.js mengabaikan `src/app` selama folder `app/` ada di root.
 
 ---
 
